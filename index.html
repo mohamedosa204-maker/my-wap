@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 For You</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #ff9eb5, #ffc0cb);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* شاشة الباسورد */
+#login {
+  margin-top: 150px;
+}
+
+input {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #ff69b4;
+  color: white;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* المحتوى */
+#content {
+  display: none;
+  padding: 20px;
+}
+
+/* النص */
+#text {
+  font-size: 22px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px #000;
+}
+
+/* الصورة */
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+/* القلوب */
+.heart {
+  position: fixed;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- الباسورد -->
+<div id="login">
+  <h2>💖 Happy Birthday ya Manon 🎉💖 💖</h2>
+  <input type="password" id="pass" placeholder="اكتبي الباسورد يا حتّة 💖✨">
+  <br>
+  <button onclick="checkPass()">دخول</button>
+</div>
+
+<!-- المحتوى -->
+<div id="content">
+
+  <h1 id="text"></h1>
+
+  <!-- 👇 الصورة (غيرها) -->
+  <img src="photo/IMG_20260328_125938_049.webp">
+
+</div>
+
+<!-- 🎵 الصوت -->
+<audio id="song" loop>
+  <source src="soind/_حالة_واتس _حبيبي _حالة_حب _رومنسي _fyp 🥹❤️(MP3).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// 🔐 الباسورد
+let correctPassword = "3535";
+
+// ✍️ النص
+let message = `كل سنة وانتي طيبة يا أغلى حد في حياتي كلها،
+انتي أمي وأختي وصحبي وكل حاجة ليا، وانتي عارفة أنا بحبك قد إيه.وبحب كلام معاكي وبحب ضحكتك اوي علي فكره 
+ولو سألوني نفسك في إيه، أقولهم إني أكمل حياتي كلها معاكي ونتجوز ونخلف 3 أولاد.
+كل سنة وانتي مجناني ومطلعة عين امي معاكي، بس بصراحة يا منة انتي مجنونة 😂 بس عادي يا عم، على قلبي زي العسل.
+عقبال مليون سنة في صحة وسعادة يا حتة مني،
+❤️❤️وإن شاء الله تكون سنة حلوة عليكي وعليا يا قلبي `;
+
+// الدخول
+function checkPass() {
+  let password = document.getElementById("pass").value;
+
+  if(password === correctPassword) {
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    startHearts();
+    typeWriter();
+    playSong();
+
+  } else {
+    alert("غلط ❌");
+  }
+}
+
+///////////////////////
+// ✍️ الكتابة حرف حرف
+function typeWriter() {
+  let i = 0;
+  let text = "";
+
+  function write() {
+    if (i < message.length) {
+      text += message[i];
+      document.getElementById("text").innerText = text;
+      i++;
+      setTimeout(write, 40);
+    }
+  }
+
+  write();
+}
+
+///////////////////////
+// 💖 قلوب
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+
+///////////////////////
+// 🎵 تشغيل الصوت (حل الموبايل)
+function playSong() {
+  let song = document.getElementById("song");
+
+  song.play().catch(() => {
+    document.body.addEventListener("touchstart", () => {
+      song.play();
+    }, { once: true });
+  });
+}
+
+</script>
+
+</body>
+</html
